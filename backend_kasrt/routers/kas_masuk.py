@@ -17,7 +17,7 @@ os.makedirs(UPLOAD_BUKTI_DIR, exist_ok=True)
 
 def map_kas_masuk_to_response(km: models.KasMasuk) -> schemas.KasMasukResponse:
     return schemas.KasMasukResponse(
-        id=km.id,
+        id_kas_masuk=km.id_kas_masuk,
         user_id=km.user_id,
         kategori_id=km.kategori_id,
         metode_id=km.metode_id,
@@ -58,7 +58,7 @@ def get_all_kas_masuk(
     if bulan_tahun is not None:
         query = query.filter(models.KasMasuk.bulan_tahun == bulan_tahun)
 
-    records = query.order_by(models.KasMasuk.id.desc()).all()
+    records = query.order_by(models.KasMasuk.id_kas_masuk.desc()).all()
     return [map_kas_masuk_to_response(km) for km in records]
 
 
@@ -68,7 +68,7 @@ def get_kas_masuk_by_user(user_id: int, db: Session = Depends(get_db)):
         joinedload(models.KasMasuk.user),
         joinedload(models.KasMasuk.kategori),
         joinedload(models.KasMasuk.metode)
-    ).filter(models.KasMasuk.user_id == user_id).order_by(models.KasMasuk.id.desc()).all()
+    ).filter(models.KasMasuk.user_id == user_id).order_by(models.KasMasuk.id_kas_masuk.desc()).all()
     return [map_kas_masuk_to_response(km) for km in records]
 
 
@@ -78,7 +78,7 @@ def get_kas_masuk_detail(kas_masuk_id: int, db: Session = Depends(get_db)):
         joinedload(models.KasMasuk.user),
         joinedload(models.KasMasuk.kategori),
         joinedload(models.KasMasuk.metode)
-    ).filter(models.KasMasuk.id == kas_masuk_id).first()
+    ).filter(models.KasMasuk.id_kas_masuk == kas_masuk_id).first()
 
     if not km:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Data kas masuk tidak ditemukan")
@@ -97,15 +97,15 @@ def create_kas_masuk(
     db: Session = Depends(get_db)
 ):
     # Validasi relasi
-    user = db.query(models.User).filter(models.User.id == user_id).first()
+    user = db.query(models.User).filter(models.User.id_user == user_id).first()
     if not user:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User tidak ditemukan")
 
-    kategori = db.query(models.KategoriIuran).filter(models.KategoriIuran.id == kategori_id).first()
+    kategori = db.query(models.KategoriIuran).filter(models.KategoriIuran.id_kategori == kategori_id).first()
     if not kategori:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Kategori iuran tidak ditemukan")
 
-    metode = db.query(models.MetodePembayaran).filter(models.MetodePembayaran.id == metode_id).first()
+    metode = db.query(models.MetodePembayaran).filter(models.MetodePembayaran.id_metode == metode_id).first()
     if not metode:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Metode pembayaran tidak ditemukan")
 
@@ -146,7 +146,7 @@ def verifikasi_kas_masuk(
         joinedload(models.KasMasuk.user),
         joinedload(models.KasMasuk.kategori),
         joinedload(models.KasMasuk.metode)
-    ).filter(models.KasMasuk.id == kas_masuk_id).first()
+    ).filter(models.KasMasuk.id_kas_masuk == kas_masuk_id).first()
 
     if not km:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Data kas masuk tidak ditemukan")
@@ -162,7 +162,7 @@ def verifikasi_kas_masuk(
 
 @router.delete("/{kas_masuk_id}", status_code=status.HTTP_200_OK)
 def delete_kas_masuk(kas_masuk_id: int, db: Session = Depends(get_db)):
-    km = db.query(models.KasMasuk).filter(models.KasMasuk.id == kas_masuk_id).first()
+    km = db.query(models.KasMasuk).filter(models.KasMasuk.id_kas_masuk == kas_masuk_id).first()
     if not km:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Data kas masuk tidak ditemukan")
 

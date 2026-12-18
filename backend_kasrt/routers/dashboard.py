@@ -26,10 +26,10 @@ def get_dashboard_summary(db: Session = Depends(get_db)):
     saldo_akhir = total_pemasukan - total_pengeluaran
 
     # 4. Status hitungan user & transaksi
-    total_warga = db.query(func.count(models.User.id)).filter(models.User.role == "warga").scalar() or 0
-    transaksi_pending = db.query(func.count(models.KasMasuk.id)).filter(models.KasMasuk.status == "pending").scalar() or 0
-    transaksi_lunas = db.query(func.count(models.KasMasuk.id)).filter(models.KasMasuk.status == "lunas").scalar() or 0
-    transaksi_ditolak = db.query(func.count(models.KasMasuk.id)).filter(models.KasMasuk.status == "ditolak").scalar() or 0
+    total_warga = db.query(func.count(models.User.id_user)).filter(models.User.role == "warga").scalar() or 0
+    transaksi_pending = db.query(func.count(models.KasMasuk.id_kas_masuk)).filter(models.KasMasuk.status == "pending").scalar() or 0
+    transaksi_lunas = db.query(func.count(models.KasMasuk.id_kas_masuk)).filter(models.KasMasuk.status == "lunas").scalar() or 0
+    transaksi_ditolak = db.query(func.count(models.KasMasuk.id_kas_masuk)).filter(models.KasMasuk.status == "ditolak").scalar() or 0
 
     # 5. Rekapitulasi bulanan untuk chart
     # Agregasi pemasukan bulanan (status 'lunas')

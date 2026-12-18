@@ -15,7 +15,7 @@ def get_all_kategori(db: Session = Depends(get_db)):
 
 @router.get("/{kategori_id}", response_model=schemas.KategoriResponse)
 def get_kategori_by_id(kategori_id: int, db: Session = Depends(get_db)):
-    kategori = db.query(models.KategoriIuran).filter(models.KategoriIuran.id == kategori_id).first()
+    kategori = db.query(models.KategoriIuran).filter(models.KategoriIuran.id_kategori == kategori_id).first()
     if not kategori:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Kategori iuran tidak ditemukan")
     return kategori
@@ -37,7 +37,7 @@ def create_kategori(payload: schemas.KategoriCreate, db: Session = Depends(get_d
 
 @router.put("/{kategori_id}", response_model=schemas.KategoriResponse)
 def update_kategori(kategori_id: int, payload: schemas.KategoriUpdate, db: Session = Depends(get_db)):
-    kategori = db.query(models.KategoriIuran).filter(models.KategoriIuran.id == kategori_id).first()
+    kategori = db.query(models.KategoriIuran).filter(models.KategoriIuran.id_kategori == kategori_id).first()
     if not kategori:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Kategori iuran tidak ditemukan")
 
@@ -57,7 +57,7 @@ def update_kategori(kategori_id: int, payload: schemas.KategoriUpdate, db: Sessi
 
 @router.delete("/{kategori_id}", status_code=status.HTTP_200_OK)
 def delete_kategori(kategori_id: int, db: Session = Depends(get_db)):
-    kategori = db.query(models.KategoriIuran).filter(models.KategoriIuran.id == kategori_id).first()
+    kategori = db.query(models.KategoriIuran).filter(models.KategoriIuran.id_kategori == kategori_id).first()
     if not kategori:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Kategori iuran tidak ditemukan")
 

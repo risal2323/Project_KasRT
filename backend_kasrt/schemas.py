@@ -12,7 +12,7 @@ class LoginRequest(BaseModel):
 
 
 class LoginResponse(BaseModel):
-    id: int
+    id_user: int
     nama_kk: str
     no_rumah: str
     role: str
@@ -51,7 +51,7 @@ class UserUpdate(BaseModel):
 
 
 class UserResponse(UserBase):
-    id: int
+    id_user: int
 
     class Config:
         from_attributes = True
@@ -79,7 +79,7 @@ class KategoriUpdate(BaseModel):
 
 
 class KategoriResponse(KategoriBase):
-    id: int
+    id_kategori: int
 
     class Config:
         from_attributes = True
@@ -109,7 +109,7 @@ class MetodeUpdate(BaseModel):
 
 
 class MetodeResponse(MetodeBase):
-    id: int
+    id_metode: int
 
     class Config:
         from_attributes = True
@@ -124,7 +124,7 @@ class VerifikasiKasMasuk(BaseModel):
 
 
 class KasMasukResponse(BaseModel):
-    id: int
+    id_kas_masuk: int
     user_id: int
     kategori_id: int
     metode_id: int
@@ -169,7 +169,7 @@ class KasKeluarUpdate(BaseModel):
 
 
 class KasKeluarResponse(BaseModel):
-    id: int
+    id_kas_keluar: int
     user_id: Optional[int] = None
     keperluan: str
     nominal: int

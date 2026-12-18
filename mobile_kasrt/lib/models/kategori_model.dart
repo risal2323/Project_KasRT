@@ -15,7 +15,7 @@ class KategoriModel {
 
   factory KategoriModel.fromJson(Map<String, dynamic> json) {
     return KategoriModel(
-      id: json['id'] as int,
+      id: (json['id_kategori'] ?? json['id']) as int,
       namaIuran: json['nama_iuran'] as String? ?? '',
       jenis: json['jenis'] as String? ?? 'wajib_bulanan',
       nominal: json['nominal'] as int? ?? 0,

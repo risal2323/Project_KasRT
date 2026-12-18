@@ -43,7 +43,7 @@ class KasMasukModel {
 
   factory KasMasukModel.fromJson(Map<String, dynamic> json) {
     return KasMasukModel(
-      id: json['id'] as int,
+      id: (json['id_kas_masuk'] ?? json['id']) as int,
       userId: json['user_id'] as int,
       kategoriId: json['kategori_id'] as int,
       metodeId: json['metode_id'] as int,

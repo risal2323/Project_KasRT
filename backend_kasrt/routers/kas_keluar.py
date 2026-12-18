@@ -18,7 +18,7 @@ os.makedirs(UPLOAD_NOTA_DIR, exist_ok=True)
 
 def map_kas_keluar_to_response(kk: models.KasKeluar) -> schemas.KasKeluarResponse:
     return schemas.KasKeluarResponse(
-        id=kk.id,
+        id_kas_keluar=kk.id_kas_keluar,
         user_id=kk.user_id,
         keperluan=kk.keperluan,
         nominal=kk.nominal,
@@ -41,13 +41,13 @@ def get_all_kas_keluar(
     if end_date:
         query = query.filter(models.KasKeluar.tanggal <= end_date)
 
-    records = query.order_by(models.KasKeluar.tanggal.desc(), models.KasKeluar.id.desc()).all()
+    records = query.order_by(models.KasKeluar.tanggal.desc(), models.KasKeluar.id_kas_keluar.desc()).all()
     return [map_kas_keluar_to_response(kk) for kk in records]
 
 
 @router.get("/{kas_keluar_id}", response_model=schemas.KasKeluarResponse)
 def get_kas_keluar_detail(kas_keluar_id: int, db: Session = Depends(get_db)):
-    kk = db.query(models.KasKeluar).options(joinedload(models.KasKeluar.user)).filter(models.KasKeluar.id == kas_keluar_id).first()
+    kk = db.query(models.KasKeluar).options(joinedload(models.KasKeluar.user)).filter(models.KasKeluar.id_kas_keluar == kas_keluar_id).first()
     if not kk:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Data kas keluar tidak ditemukan")
     return map_kas_keluar_to_response(kk)
@@ -64,7 +64,7 @@ def create_kas_keluar(
     db: Session = Depends(get_db)
 ):
     if user_id is not None:
-        user = db.query(models.User).filter(models.User.id == user_id).first()
+        user = db.query(models.User).filter(models.User.id_user == user_id).first()
         if not user:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User bendahara tidak ditemukan")
 
@@ -113,7 +113,7 @@ def update_kas_keluar(
     hapus_nota: Optional[bool] = Form(False),
     db: Session = Depends(get_db)
 ):
-    kk = db.query(models.KasKeluar).options(joinedload(models.KasKeluar.user)).filter(models.KasKeluar.id == kas_keluar_id).first()
+    kk = db.query(models.KasKeluar).options(joinedload(models.KasKeluar.user)).filter(models.KasKeluar.id_kas_keluar == kas_keluar_id).first()
     if not kk:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Data kas keluar tidak ditemukan")
 
@@ -129,7 +129,7 @@ def update_kas_keluar(
     if keterangan is not None:
         kk.keterangan = keterangan
     if user_id is not None:
-        user = db.query(models.User).filter(models.User.id == user_id).first()
+        user = db.query(models.User).filter(models.User.id_user == user_id).first()
         if not user:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User tidak ditemukan")
         kk.user_id = user_id
@@ -165,7 +165,7 @@ def update_kas_keluar(
 
 @router.delete("/{kas_keluar_id}", status_code=status.HTTP_200_OK)
 def delete_kas_keluar(kas_keluar_id: int, db: Session = Depends(get_db)):
-    kk = db.query(models.KasKeluar).filter(models.KasKeluar.id == kas_keluar_id).first()
+    kk = db.query(models.KasKeluar).filter(models.KasKeluar.id_kas_keluar == kas_keluar_id).first()
     if not kk:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Data kas keluar tidak ditemukan")
 

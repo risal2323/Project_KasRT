@@ -22,7 +22,7 @@ def get_all_metode(db: Session = Depends(get_db)):
 
 @router.get("/{metode_id}", response_model=schemas.MetodeResponse)
 def get_metode_by_id(metode_id: int, db: Session = Depends(get_db)):
-    metode = db.query(models.MetodePembayaran).filter(models.MetodePembayaran.id == metode_id).first()
+    metode = db.query(models.MetodePembayaran).filter(models.MetodePembayaran.id_metode == metode_id).first()
     if not metode:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Metode pembayaran tidak ditemukan")
     return metode
@@ -67,7 +67,7 @@ def update_metode(
     hapus_qris: Optional[bool] = Form(False),
     db: Session = Depends(get_db)
 ):
-    metode = db.query(models.MetodePembayaran).filter(models.MetodePembayaran.id == metode_id).first()
+    metode = db.query(models.MetodePembayaran).filter(models.MetodePembayaran.id_metode == metode_id).first()
     if not metode:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Metode pembayaran tidak ditemukan")
 
@@ -110,7 +110,7 @@ def update_metode(
 
 @router.delete("/{metode_id}", status_code=status.HTTP_200_OK)
 def delete_metode(metode_id: int, db: Session = Depends(get_db)):
-    metode = db.query(models.MetodePembayaran).filter(models.MetodePembayaran.id == metode_id).first()
+    metode = db.query(models.MetodePembayaran).filter(models.MetodePembayaran.id_metode == metode_id).first()
     if not metode:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Metode pembayaran tidak ditemukan")
 

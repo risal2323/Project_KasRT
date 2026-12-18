@@ -15,7 +15,7 @@ class MetodeModel {
 
   factory MetodeModel.fromJson(Map<String, dynamic> json) {
     return MetodeModel(
-      id: json['id'] as int,
+      id: (json['id_metode'] ?? json['id']) as int,
       namaBankEwallet: json['nama_bank_ewallet'] as String? ?? '',
       nomorRekening: json['nomor_rekening'] as String? ?? '',
       atasNama: json['atas_nama'] as String? ?? '',

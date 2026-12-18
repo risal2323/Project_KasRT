@@ -23,8 +23,7 @@ class StatusKasMasukEnum(str, enum.Enum):
 class User(Base):
     __tablename__ = "users"
 
-    id = Column(Integer, primary_key=True, autoincrement=True, index=True)
-    nama_kk = Column(String(100), nullable=False)
+    id_user = Column(Integer, primary_key=True, autoincrement=True, index=True)
     no_rumah = Column(String(20), nullable=False)
     no_hp = Column(String(20), nullable=True)
     email = Column(String(100), nullable=False, unique=True, index=True)
@@ -39,8 +38,7 @@ class User(Base):
 class KategoriIuran(Base):
     __tablename__ = "kategori_iuran"
 
-    id = Column(Integer, primary_key=True, autoincrement=True, index=True)
-    nama_iuran = Column(String(100), nullable=False)
+    id_kategori = Column(Integer, primary_key=True, autoincrement=True, index=True)
     jenis = Column(SQLEnum('wajib_bulanan', 'insidental', name='jenis_iuran_enum'), nullable=False)
     nominal = Column(Integer, nullable=False)
     is_active = Column(Boolean, default=True)
@@ -51,8 +49,7 @@ class KategoriIuran(Base):
 class MetodePembayaran(Base):
     __tablename__ = "metode_pembayaran"
 
-    id = Column(Integer, primary_key=True, autoincrement=True, index=True)
-    nama_bank_ewallet = Column(String(50), nullable=False)
+    id_metode = Column(Integer, primary_key=True, autoincrement=True, index=True)
     nomor_rekening = Column(String(50), nullable=False)
     atas_nama = Column(String(100), nullable=False)
     qris_image_url = Column(String(255), nullable=True)
@@ -63,10 +60,10 @@ class MetodePembayaran(Base):
 class KasMasuk(Base):
     __tablename__ = "kas_masuk"
 
-    id = Column(Integer, primary_key=True, autoincrement=True, index=True)
-    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
-    kategori_id = Column(Integer, ForeignKey("kategori_iuran.id", ondelete="CASCADE"), nullable=False)
-    metode_id = Column(Integer, ForeignKey("metode_pembayaran.id", ondelete="CASCADE"), nullable=False)
+    id_kas_masuk = Column(Integer, primary_key=True, autoincrement=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id_user", ondelete="CASCADE"), nullable=False)
+    kategori_id = Column(Integer, ForeignKey("kategori_iuran.id_kategori", ondelete="CASCADE"), nullable=False)
+    metode_id = Column(Integer, ForeignKey("metode_pembayaran.id_metode", ondelete="CASCADE"), nullable=False)
     bulan_tahun = Column(String(30), nullable=False)
     nominal = Column(Integer, nullable=False)
     bukti_transfer_url = Column(String(255), nullable=False)
@@ -82,8 +79,8 @@ class KasMasuk(Base):
 class KasKeluar(Base):
     __tablename__ = "kas_keluar"
 
-    id = Column(Integer, primary_key=True, autoincrement=True, index=True)
-    user_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    id_kas_keluar = Column(Integer, primary_key=True, autoincrement=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id_user", ondelete="SET NULL"), nullable=True)
     keperluan = Column(String(150), nullable=False)
     nominal = Column(Integer, nullable=False)
     tanggal = Column(Date, nullable=False)
