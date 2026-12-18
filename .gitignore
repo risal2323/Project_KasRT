@@ -1,0 +1,6 @@
+﻿mobile_kasrt/build/
+mobile_kasrt/.dart_tool/
+mobile_kasrt/.flutter-plugins*
+backend_kasrt/venv/
+backend_kasrt/__pycache__/
+*.pyc
