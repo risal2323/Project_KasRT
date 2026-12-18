@@ -125,9 +125,9 @@ class VerifikasiKasMasuk(BaseModel):
 
 class KasMasukResponse(BaseModel):
     id_kas_masuk: int
-    user_id: int
-    kategori_id: int
-    metode_id: int
+    id_user: int
+    id_kategori: int
+    id_metode: int
     bulan_tahun: str
     nominal: int
     bukti_transfer_url: str
@@ -170,7 +170,7 @@ class KasKeluarUpdate(BaseModel):
 
 class KasKeluarResponse(BaseModel):
     id_kas_keluar: int
-    user_id: Optional[int] = None
+    id_user: Optional[int] = None
     keperluan: str
     nominal: int
     tanggal: date

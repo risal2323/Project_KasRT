@@ -61,9 +61,9 @@ class KasMasuk(Base):
     __tablename__ = "kas_masuk"
 
     id_kas_masuk = Column(Integer, primary_key=True, autoincrement=True, index=True)
-    user_id = Column(Integer, ForeignKey("users.id_user", ondelete="CASCADE"), nullable=False)
-    kategori_id = Column(Integer, ForeignKey("kategori_iuran.id_kategori", ondelete="CASCADE"), nullable=False)
-    metode_id = Column(Integer, ForeignKey("metode_pembayaran.id_metode", ondelete="CASCADE"), nullable=False)
+    id_user = Column(Integer, ForeignKey("users.id_user", ondelete="CASCADE"), nullable=False)
+    id_kategori = Column(Integer, ForeignKey("kategori_iuran.id_kategori", ondelete="CASCADE"), nullable=False)
+    id_metode = Column(Integer, ForeignKey("metode_pembayaran.id_metode", ondelete="CASCADE"), nullable=False)
     bulan_tahun = Column(String(30), nullable=False)
     nominal = Column(Integer, nullable=False)
     bukti_transfer_url = Column(String(255), nullable=False)
@@ -80,7 +80,7 @@ class KasKeluar(Base):
     __tablename__ = "kas_keluar"
 
     id_kas_keluar = Column(Integer, primary_key=True, autoincrement=True, index=True)
-    user_id = Column(Integer, ForeignKey("users.id_user", ondelete="SET NULL"), nullable=True)
+    id_user = Column(Integer, ForeignKey("users.id_user", ondelete="SET NULL"), nullable=True)
     keperluan = Column(String(150), nullable=False)
     nominal = Column(Integer, nullable=False)
     tanggal = Column(Date, nullable=False)

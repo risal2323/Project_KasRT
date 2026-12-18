@@ -19,7 +19,7 @@ os.makedirs(UPLOAD_NOTA_DIR, exist_ok=True)
 def map_kas_keluar_to_response(kk: models.KasKeluar) -> schemas.KasKeluarResponse:
     return schemas.KasKeluarResponse(
         id_kas_keluar=kk.id_kas_keluar,
-        user_id=kk.user_id,
+        id_user=kk.id_user,
         keperluan=kk.keperluan,
         nominal=kk.nominal,
         tanggal=kk.tanggal,
@@ -83,7 +83,7 @@ def create_kas_keluar(
         bukti_nota_url = f"/uploads/nota/{filename}"
 
     new_kk = models.KasKeluar(
-        user_id=user_id,
+        id_user=user_id,
         keperluan=keperluan,
         nominal=nominal,
         tanggal=tanggal_obj,
@@ -132,7 +132,7 @@ def update_kas_keluar(
         user = db.query(models.User).filter(models.User.id_user == user_id).first()
         if not user:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User tidak ditemukan")
-        kk.user_id = user_id
+        kk.id_user = user_id
 
     if hapus_nota:
         if kk.bukti_nota_url:

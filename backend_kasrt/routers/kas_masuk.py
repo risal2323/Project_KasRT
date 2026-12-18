@@ -18,9 +18,9 @@ os.makedirs(UPLOAD_BUKTI_DIR, exist_ok=True)
 def map_kas_masuk_to_response(km: models.KasMasuk) -> schemas.KasMasukResponse:
     return schemas.KasMasukResponse(
         id_kas_masuk=km.id_kas_masuk,
-        user_id=km.user_id,
-        kategori_id=km.kategori_id,
-        metode_id=km.metode_id,
+        id_user=km.id_user,
+        id_kategori=km.id_kategori,
+        id_metode=km.id_metode,
         bulan_tahun=km.bulan_tahun,
         nominal=km.nominal,
         bukti_transfer_url=km.bukti_transfer_url,
@@ -52,7 +52,7 @@ def get_all_kas_masuk(
     )
 
     if user_id is not None:
-        query = query.filter(models.KasMasuk.user_id == user_id)
+        query = query.filter(models.KasMasuk.id_user == user_id)
     if status is not None:
         query = query.filter(models.KasMasuk.status == status)
     if bulan_tahun is not None:
@@ -68,7 +68,7 @@ def get_kas_masuk_by_user(user_id: int, db: Session = Depends(get_db)):
         joinedload(models.KasMasuk.user),
         joinedload(models.KasMasuk.kategori),
         joinedload(models.KasMasuk.metode)
-    ).filter(models.KasMasuk.user_id == user_id).order_by(models.KasMasuk.id_kas_masuk.desc()).all()
+    ).filter(models.KasMasuk.id_user == user_id).order_by(models.KasMasuk.id_kas_masuk.desc()).all()
     return [map_kas_masuk_to_response(km) for km in records]
 
 
@@ -119,9 +119,9 @@ def create_kas_masuk(
     bukti_url = f"/uploads/bukti_transfer/{filename}"
 
     new_km = models.KasMasuk(
-        user_id=user_id,
-        kategori_id=kategori_id,
-        metode_id=metode_id,
+        id_user=user_id,
+        id_kategori=kategori_id,
+        id_metode=metode_id,
         bulan_tahun=bulan_tahun,
         nominal=nominal,
         bukti_transfer_url=bukti_url,
