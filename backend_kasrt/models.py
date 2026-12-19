@@ -24,6 +24,7 @@ class User(Base):
     __tablename__ = "users"
 
     id_user = Column(Integer, primary_key=True, autoincrement=True, index=True)
+    nama_kk = Column(String(100), nullable=False)
     no_rumah = Column(String(20), nullable=False)
     no_hp = Column(String(20), nullable=True)
     email = Column(String(100), nullable=False, unique=True, index=True)
@@ -39,6 +40,7 @@ class KategoriIuran(Base):
     __tablename__ = "kategori_iuran"
 
     id_kategori = Column(Integer, primary_key=True, autoincrement=True, index=True)
+    nama_iuran = Column(String(100), nullable=False)
     jenis = Column(SQLEnum('wajib_bulanan', 'insidental', name='jenis_iuran_enum'), nullable=False)
     nominal = Column(Integer, nullable=False)
     is_active = Column(Boolean, default=True)
@@ -50,6 +52,7 @@ class MetodePembayaran(Base):
     __tablename__ = "metode_pembayaran"
 
     id_metode = Column(Integer, primary_key=True, autoincrement=True, index=True)
+    nama_bank_ewallet = Column(String(50), nullable=False)
     nomor_rekening = Column(String(50), nullable=False)
     atas_nama = Column(String(100), nullable=False)
     qris_image_url = Column(String(255), nullable=True)
